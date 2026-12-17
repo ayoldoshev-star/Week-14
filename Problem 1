@@ -1,0 +1,28 @@
+#include <iostream>
+#include <climits>
+#include <cstdlib>
+using namespace std;
+
+struct Point { int x; int y; };
+
+int nearestValidPoint(int x, int y, const Point* p, int n);
+
+int main() {
+    int x, y, n;
+    cin >> x >> y >> n;
+    static Point pts[10000];
+    for (int i = 0; i < n; i++) cin >> pts[i].x >> pts[i].y;
+    cout << nearestValidPoint(x, y, pts, n) << endl;
+    return 0;
+}
+
+int nearestValidPoint(int x, int y, const Point* p, int n) {
+    int best = -1, bestDist = INT_MAX;
+    for (const Point* q = p; q < p + n; q++) {
+        if (q->x == x || q->y == y) {
+            int d = abs(q->x - x) + abs(q->y - y);
+            if (d < bestDist) { bestDist = d; best = q - p; }
+        }
+    }
+    return best;
+}
